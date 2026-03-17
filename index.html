@@ -3,22 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Trava de privacidade: Impede que o Google e buscadores encontrem o site. Apenas quem tem o link pode acessar. -->
     <meta name="robots" content="noindex, nofollow">
     <title>Manual Vipê - Pesqueiro Ipê</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     
-    <!-- Chosen Palette: Warm Neutrals (Stone) with Nature Accents (Emerald Green & Amber) for a rural, welcoming vibe. -->
-    <!-- Application Structure Plan: A Dashboard layout with a fixed sidebar (or bottom nav on mobile) to switch between 4 main views: "Visão Geral" (Overview & Pillars), "Fluxo CRM" (Automation rules), "Vendas & Retenção" (Reservation rules and post-sales), and "Base FAQ" (Interactive searchable knowledge base). This breaks down the dense manual into task-oriented sections for quick consultation by the staff. -->
-    <!-- Visualization & Content Choices: 
-         1. Goal: Compare Menu Prices -> Bar Chart (Chart.js) -> Shows ticket sizes for key items -> Justification: Helps staff visualize upselling opportunities.
-         2. Goal: Organize FAQ -> Interactive Filtered Grid (Vanilla JS) -> Allows staff to quickly find answers during live support -> Justification: Replaces a static list with a functional tool.
-         3. Goal: Show Automation Flow -> HTML/CSS Process Flow with Unicode arrows -> Justification: Clear visual representation of the Kommo CRM bot without using SVG.
-         CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
-         
     <style>
-        /* Embedded CSS for Chart Containers and Scrollbars */
         .chart-container {
             position: relative;
             width: 100%;
@@ -33,14 +23,13 @@
                 height: 350px;
             }
         }
-        /* Custom Scrollbar for a cleaner look */
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: #f5f5f4; }
         ::-webkit-scrollbar-thumb { background: #d6d3d1; border-radius: 4px; }
         ::-webkit-scrollbar-thumb:hover { background: #a8a29e; }
         
         .nav-active {
-            background-color: #059669; /* Emerald 600 */
+            background-color: #059669; 
             color: white;
             font-weight: bold;
         }
@@ -51,10 +40,10 @@
                 extend: {
                     colors: {
                         brand: {
-                            light: '#ecfdf5', /* Emerald 50 */
-                            DEFAULT: '#059669', /* Emerald 600 */
-                            dark: '#064e3b', /* Emerald 900 */
-                            accent: '#d97706', /* Amber 600 */
+                            light: '#ecfdf5',
+                            DEFAULT: '#059669',
+                            dark: '#064e3b',
+                            accent: '#d97706',
                         }
                     }
                 }
@@ -64,7 +53,6 @@
 </head>
 <body class="bg-stone-50 text-stone-800 font-sans antialiased flex flex-col md:flex-row min-h-screen">
 
-    <!-- Mobile Header -->
     <div class="md:hidden bg-brand-dark text-white p-4 flex justify-between items-center shadow-md z-20">
         <div class="text-xl font-bold flex items-center gap-2">
             <span>🐟</span> Vipê Admin
@@ -72,7 +60,6 @@
         <button id="mobile-menu-btn" class="text-2xl focus:outline-none">☰</button>
     </div>
 
-    <!-- Sidebar Navigation -->
     <nav id="sidebar" class="hidden md:flex flex-col w-full md:w-64 bg-stone-100 border-r border-stone-200 shadow-sm transition-transform duration-300 z-10">
         <div class="p-6 hidden md:block">
             <h1 class="text-2xl font-bold text-brand-dark flex items-center gap-2">
@@ -92,10 +79,8 @@
         </div>
     </nav>
 
-    <!-- Main Content Area -->
     <main class="flex-1 p-6 lg:p-10 overflow-y-auto h-screen">
         
-        <!-- VIEW: Visão Geral -->
         <section id="view-overview" class="block animate-fade-in">
             <div class="mb-8">
                 <h2 class="text-3xl font-bold text-stone-800">Apresentação & Objetivos</h2>
@@ -149,7 +134,6 @@
             </div>
         </section>
 
-        <!-- VIEW: Automação CRM -->
         <section id="view-crm" class="hidden animate-fade-in">
             <div class="mb-8">
                 <h2 class="text-3xl font-bold text-stone-800">Engenharia de Automação no Kommo</h2>
@@ -190,7 +174,6 @@
             </div>
         </section>
 
-        <!-- VIEW: Vendas & Funil -->
         <section id="view-sales" class="hidden animate-fade-in">
             <div class="mb-8">
                 <h2 class="text-3xl font-bold text-stone-800">Funil de Reservas & Pós-Venda</h2>
@@ -198,7 +181,6 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-                <!-- Regras de Reserva -->
                 <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-200">
                     <h3 class="text-xl font-bold text-brand-dark mb-4 flex items-center gap-2"><span>🛖</span> Regras da Reserva</h3>
                     <ul class="space-y-3 text-sm text-stone-600">
@@ -208,7 +190,6 @@
                     </ul>
                 </div>
 
-                <!-- Formulário -->
                 <div class="bg-brand-light p-6 rounded-xl shadow-sm border border-brand/20">
                     <h3 class="text-xl font-bold text-brand-dark mb-4 flex items-center gap-2"><span>📋</span> Formulário Vipê</h3>
                     <p class="text-xs text-stone-500 mb-3">Dados recolhidos automaticamente para prever consumo:</p>
@@ -223,7 +204,6 @@
                 </div>
             </div>
 
-            <!-- iFood & Retenção -->
             <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-200 mb-8">
                 <h3 class="text-xl font-bold mb-4 flex items-center gap-2"><span>📱</span> Integração iFood e Pós-Venda</h3>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -238,7 +218,6 @@
                 </div>
             </div>
 
-            <!-- Chart -->
             <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-200">
                 <h3 class="text-lg font-bold mb-4">Análise de Tickets Médios do Cardápio (Chef Vinicius)</h3>
                 <p class="text-sm text-stone-500 mb-4">Visão comparativa de preços dos pratos principais para auxiliar no Up-sell durante a reserva.</p>
@@ -248,14 +227,12 @@
             </div>
         </section>
 
-        <!-- VIEW: Base FAQ -->
         <section id="view-faq" class="hidden animate-fade-in h-full flex flex-col">
             <div class="mb-6">
-                <h2 class="text-3xl font-bold text-stone-800">Base de Dados IA (Mega FAQ)</h2>
-                <p class="text-stone-600 mt-2 text-sm">Mais de 50 categorias de respostas base para treinar a Vipê. Pesquise abaixo ou filtre por categoria.</p>
+                <h2 class="text-3xl font-bold text-stone-800">Base de Dados IA (Mega FAQ Completo)</h2>
+                <p class="text-stone-600 mt-2 text-sm">Esta base treina a IA do Kommo a reconhecer sinônimos e responder às dúvidas mais granulares dos clientes.</p>
             </div>
 
-            <!-- Controls -->
             <div class="flex flex-col md:flex-row gap-4 mb-6">
                 <input type="text" id="faq-search" placeholder="🔍 Buscar pergunta ou termo..." class="flex-1 p-3 rounded-lg border border-stone-300 focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand" onkeyup="filterFAQ()">
                 <select id="faq-category" class="p-3 rounded-lg border border-stone-300 focus:outline-none focus:border-brand" onchange="filterFAQ()">
@@ -268,35 +245,29 @@
                     <option value="Lazer">Lazer Infantil & Piscina</option>
                     <option value="Eventos">Eventos & Música</option>
                     <option value="Reservas">Reservas & Negociações</option>
+                    <option value="Outros">iFood & Pós-Venda</option>
                 </select>
             </div>
 
-            <!-- FAQ Grid -->
             <div id="faq-container" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 pb-10">
-                <!-- Injected via JS -->
-            </div>
+                </div>
         </section>
 
     </main>
 
     <script>
-        // --- NAVIGATION LOGIC ---
         const views = ['overview', 'crm', 'sales', 'faq'];
         
         function navigate(targetView) {
-            // Update views
             views.forEach(view => {
                 document.getElementById(`view-${view}`).classList.add('hidden');
                 document.getElementById(`view-${view}`).classList.remove('block');
-                
-                // Update nav buttons
                 const btn = document.getElementById(`nav-${view}`);
                 if(btn) {
                     btn.classList.remove('nav-active', 'bg-brand', 'text-white');
                     btn.classList.add('hover:bg-stone-200', 'text-stone-700');
                 }
             });
-            
             document.getElementById(`view-${targetView}`).classList.remove('hidden');
             document.getElementById(`view-${targetView}`).classList.add('block');
             
@@ -305,19 +276,14 @@
                 activeBtn.classList.remove('hover:bg-stone-200', 'text-stone-700');
                 activeBtn.classList.add('nav-active');
             }
-
-            // Close mobile menu if open
             const sidebar = document.getElementById('sidebar');
             if(!sidebar.classList.contains('hidden') && window.innerWidth < 768) {
                 sidebar.classList.add('hidden');
             }
-
-            // Render charts if needed (prevent double rendering issues)
             if(targetView === 'overview' && !window.focusChartRendered) initOverviewChart();
             if(targetView === 'sales' && !window.menuChartRendered) initSalesChart();
         }
 
-        // Mobile Menu Toggle
         document.getElementById('mobile-menu-btn').addEventListener('click', () => {
             const sidebar = document.getElementById('sidebar');
             sidebar.classList.toggle('hidden');
@@ -326,34 +292,81 @@
             sidebar.classList.toggle('z-50');
         });
 
-        // --- DATA STORAGE (FAQ) ---
+        // --- MEGA BASE DE DADOS EXPANDIDA ---
         const faqData = [
-            { cat: "Localização", q: "Onde fica o pesqueiro?", a: "Ponte Alta Sul do Gama, DF-290. Próximo ao posto JB e Bar do Adão." },
-            { cat: "Localização", q: "A estrada é asfaltada?", a: "Sim, até ao Serra Dourada. São apenas 200m de estrada de terra tranquila. Uber chega." },
-            { cat: "Localização", q: "Horário de funcionamento?", a: "Todos os dias da semana. 10:00 às 18:00 (Domingo até 19:00)." },
-            { cat: "Regras", q: "Quanto custa a entrada?", a: "Totalmente gratuita (Free). Só paga o que consumir ou utilizar." },
-            { cat: "Regras", q: "Posso levar comida ou bebida?", a: "Não. É expressamente proibida a entrada de alimentos/bebidas trazidos de fora." },
-            { cat: "Regras", q: "Para que serve o cooler?", a: "Apenas para armazenar e transportar os peixes pescados para casa." },
-            { cat: "Regras", q: "Pode levar Pet?", a: "Sim, somos Pet Friendly (médio porte, na coleira)." },
-            { cat: "Pesca", q: "Qual o valor do peixe?", a: "Pescado a R$ 32,00 o kg. Limpeza: R$ 10,00. Fritura: R$ 21,00 a unidade." },
-            { cat: "Pesca", q: "Tem pesca esportiva?", a: "Sim, sob nova administração temos lagos dedicados à Pesca Esportiva." },
-            { cat: "Pesca", q: "Posso devolver o peixe?", a: "No pesque-pague, não. É proibido devolver após capturado." },
-            { cat: "Pesca", q: "Alugam vara e vendem isca?", a: "Aluguel de vara R$ 8,00. Isca comum R$ 7,00, Premium R$ 10,00." },
-            { cat: "Restaurante", q: "Têm pratos familiares?", a: "Sim. Galinha/Pato Caipira: Meia R$ 169 (4-6 pessoas), Inteira R$ 268 (5-8 pessoas)." },
-            { cat: "Restaurante", q: "Têm pratos individuais?", a: "Executivo R$ 43,00 e Prato Feito R$ 27,00." },
-            { cat: "Restaurante", q: "Qual o valor da cerveja?", a: "Cerveja do Dia por R$ 10,00. Original R$ 16,00. Heineken R$ 19,00." },
-            { cat: "Caranguejos", q: "Vendem caranguejo vivo?", a: "Sim, vivo por R$ 20,00/unid (apenas retirada, sem delivery)." },
-            { cat: "Caranguejos", q: "O que é o Caranguejo Toc Toc?", a: "Inteiro para partir no martelinho. R$ 29 (1 unid) ou R$ 104 (4 unid)." },
-            { cat: "Caranguejos", q: "O que é o Maré Alta?", a: "900g de patas, camarões empanados e peixe por R$ 159,00." },
-            { cat: "Lazer", q: "Tem piscina e espaço kids?", a: "Sim. Recreação pesada: cama elástica, pintura, fazendinha e brincadeiras." },
-            { cat: "Lazer", q: "Passaporte Infantil?", a: "Direito a todas as atividades: 1 cri. R$ 30 | 2 cri. R$ 50 | 3 cri. R$ 60." },
-            { cat: "Eventos", q: "Tem música e couvert?", a: "Sim, fds e feriados. Couvert artístico de R$ 12,00 por adulto." },
-            { cat: "Eventos", q: "Fazem eventos/aniversários?", a: "Sim, pacotes e confraternizações sob medida, e eventos sazonais." },
-            { cat: "Reservas", q: "É obrigatório reservar?", a: "Não, mas garante mesa, prato, horário exato e descontos." },
-            { cat: "Reservas", q: "Precisa pagar algo na reserva?", a: "A reserva é grátis, mas pedimos sinal de garantia via PIX. Em caso de imprevisto, fica como crédito." }
+            // LOCALIZAÇÃO
+            { cat: "Localização", q: "Onde fica o pesqueiro?", a: "Ficamos na Ponte Alta Sul do Gama, DF-290. Próximo ao posto JB." },
+            { cat: "Localização", q: "Qual o ponto de referência?", a: "Perto do Bar do Adão, na estrada recém-asfaltada para o Serra Dourada." },
+            { cat: "Localização", q: "A estrada é de chão?", a: "Tem asfalto novo até o Serra Dourada! Faltam apenas 200 metros de estrada de chão muito tranquila." },
+            { cat: "Localização", q: "Carro baixo chega? Uber vai?", a: "Sim! Uber chega tranquilamente e carros baixos passam sem problemas nos 200m de terra." },
+            { cat: "Localização", q: "Qual o horário de funcionamento?", a: "Abrimos todos os dias da semana. Das 10h às 18h (Domingo vamos até as 19h)." },
+            { cat: "Localização", q: "Abre feriado?", a: "Sim, funcionamos normalmente em todos os feriados." },
+            
+            // REGRAS
+            { cat: "Regras", q: "Paga entrada?", a: "Não! A entrada é 100% gratuita. Você só paga o que consumir ou utilizar (lazer, pesca)." },
+            { cat: "Regras", q: "Criança paga para entrar?", a: "Ninguém paga para entrar. Crianças só pagam se utilizarem o passaporte infantil (piscina/recreação)." },
+            { cat: "Regras", q: "Pode levar comida?", a: "Não. É expressamente proibida a entrada e consumo de alimentos de fora. Temos restaurante." },
+            { cat: "Regras", q: "Pode levar bebida ou fardo de cerveja?", a: "Não é permitida a entrada de bebidas. Temos cerveja gelada a preços promocionais aqui." },
+            { cat: "Regras", q: "Posso levar cooler?", a: "Pode levar seu cooler SIM, mas *exclusivamente* para armazenar e transportar os peixes pescados embora." },
+            { cat: "Regras", q: "Pode levar cachorro/pet?", a: "Sim! Somos Pet Friendly. São permitidos pets de médio porte." },
+            { cat: "Regras", q: "Quais as regras para pets?", a: "O pet deve ficar na coleira o tempo todo e a limpeza/comportamento são responsabilidade do dono." },
+            { cat: "Regras", q: "Pode levar rede de balanço?", a: "Sim, pode trazer a sua. Se não tiver, nós alugamos redes aqui por R$ 12,00." },
+            
+            // PESCA
+            { cat: "Pesca", q: "É pesque-pague ou esportiva?", a: "Temos o tradicional Pesque-Pague e agora, sob nova administração, também Pesca Esportiva!" },
+            { cat: "Pesca", q: "Qual o valor do kg do peixe?", a: "Qualquer espécie de peixe pescado sai por R$ 32,00 o Kg." },
+            { cat: "Pesca", q: "Posso devolver o peixe pro lago?", a: "Na modalidade pesque-pague, NÃO. É estritamente proibido devolver o peixe após capturado." },
+            { cat: "Pesca", q: "Vocês limpam o peixe?", a: "Sim, fazemos a limpeza do peixe pescado por R$ 10,00 a unidade." },
+            { cat: "Pesca", q: "Vocês fritam o peixe na hora pra comer aí?", a: "Sim! Fritamos seu peixe fresquinho para consumo no local por R$ 21,00 a unidade." },
+            { cat: "Pesca", q: "Posso levar minha vara e tralha?", a: "Com certeza, pode trazer todo o seu equipamento de pesca e iscas." },
+            { cat: "Pesca", q: "Vocês alugam vara?", a: "Sim, o aluguel da vara de pesca custa apenas R$ 8,00." },
+            { cat: "Pesca", q: "Vendem isca?", a: "Sim. Temos Isca de pesca comum (R$ 7,00) e Isca Premium (R$ 10,00)." },
+            
+            // RESTAURANTE
+            { cat: "Restaurante", q: "O restaurante é a la carte?", a: "Sim, cardápio a la carte focado na Gastronomia Regional Brasileira, assinado pelo Chef Vinicius Cavalca." },
+            { cat: "Restaurante", q: "Quanto custa a Galinha Caipira?", a: "A Meia porção (serve 4 a 6 pessoas) é R$ 169. A Inteira (serve 5 a 8 pessoas) é R$ 268." },
+            { cat: "Restaurante", q: "Tem Pato Caipira?", a: "Sim, os valores e porções do Pato Caipira são iguais aos da Galinha (R$ 169 a meia, R$ 268 a inteira)." },
+            { cat: "Restaurante", q: "Tem prato feito ou individual?", a: "Sim! Temos o Executivo por R$ 43,00 e o famoso Prato Feito por apenas R$ 27,00." },
+            { cat: "Restaurante", q: "Quanto tá a cerveja?", a: "Temos a promoção da Cerveja do Dia por apenas R$ 10,00! Também temos Original (R$ 16) e Heineken (R$ 19)." },
+            { cat: "Restaurante", q: "Tem Drinks e Caipirinha?", a: "Sim, Caipirinha (R$ 24), Gin Tropical (a partir de R$ 25), Cozumel (R$ 14) e muito mais." },
+            { cat: "Restaurante", q: "Quais as opções de petiscos além do peixe?", a: "Frango a passarinho (R$ 64), Batata com cheddar e bacon (R$ 64), Carne de Sol (R$ 94), Dupla de Dois (R$ 48)." },
+            
+            // CARANGUEJOS
+            { cat: "Caranguejos", q: "Vocês vendem caranguejo vivo?", a: "Sim! Vendemos caranguejo vivo por R$ 20,00 a unidade (sob encomenda)." },
+            { cat: "Caranguejos", q: "Fazem entrega de caranguejo vivo?", a: "Não fazemos delivery, apenas retirada na nossa loja física." },
+            { cat: "Caranguejos", q: "O que é o Caranguejo Toc Toc?", a: "É o caranguejo no caldo aromático para quebrar no martelinho. R$ 29 (1 unid) ou R$ 104 (porção com 4)." },
+            { cat: "Caranguejos", q: "Tem casquinha de caranguejo?", a: "Sim, Casquinha com 100g de carne catada, vinagrete e farinha amarela por R$ 32,00." },
+            { cat: "Caranguejos", q: "O que é a Patinha Crocante?", a: "São 12 patas selecionadas, empanadas na farinha Panko e fritas. Custa R$ 74,00 (serve 2 pessoas)." },
+            { cat: "Caranguejos", q: "Tem prato grande de caranguejo?", a: "Temos o 'Maré Alta' (Exclusividade do Ipê): 900g de patas, camarões Panko e iscas de peixe por R$ 159,00." },
+            
+            // LAZER INFANTIL
+            { cat: "Lazer", q: "Tem piscina?", a: "Sim, temos piscina liberada (pode ser usada por adultos e crianças)." },
+            { cat: "Lazer", q: "Tem espaço para crianças brincarem?", a: "Temos recreação pesada: brincadeiras monitoradas, cama elástica, personagens, pintura e visita à Fazendinha." },
+            { cat: "Lazer", q: "Como funciona o Passaporte Infantil?", a: "Ele dá direito a todas as atividades do dia (piscina + recreação)." },
+            { cat: "Lazer", q: "Qual o valor do Passaporte Kids?", a: "1 Criança = R$ 30,00 | 2 Crianças = R$ 50,00 | 3 Crianças = R$ 60,00." },
+            { cat: "Lazer", q: "Vende doce para as crianças?", a: "Sim! Temos algodão-doce e pipoca por apenas R$ 6,00. Além de picolés (R$ 8) e sorvetes (R$ 18)." },
+            { cat: "Lazer", q: "Pode alugar só a piscina avulsa?", a: "Sim, o valor avulso da piscina/atividades é R$ 12,00." },
+            
+            // EVENTOS & MÚSICA
+            { cat: "Eventos", q: "Tem música ao vivo?", a: "Sim, temos música ao vivo nos finais de semana, feriados e dias de programações especiais." },
+            { cat: "Eventos", q: "Cobra couvert da música?", a: "Sim. Cobramos R$ 12,00 de couvert artístico por adulto para valorizar os nossos músicos." },
+            { cat: "Eventos", q: "Fazem festa de aniversário?", a: "Com certeza! É só nos avisar a data e quantas pessoas vêm, que organizamos a reserva do quiosque/mesa." },
+            { cat: "Eventos", q: "Recebem escolas e confraternizações de empresa?", a: "Sim, fazemos confraternizações sob medida, visitas escolares e temos até colônia de férias." },
+            { cat: "Eventos", q: "Tem algum evento sazonal famoso?", a: "Sim, organizamos o Arraiá do Ipê, Jantar dos Namorados e a famosa Cavalgada de Elite." },
+            
+            // RESERVAS
+            { cat: "Reservas", q: "É obrigatório fazer reserva pra entrar?", a: "Não é obrigatório. A entrada é livre, você pode só chegar!" },
+            { cat: "Reservas", q: "Por que eu deveria fazer reserva então?", a: "A reserva garante sua mesa, garante o prato escolhido (sem risco de acabar), garante o horário que será servido e dá descontos especiais!" },
+            { cat: "Reservas", q: "A reserva é paga?", a: "Não cobramos taxa de reserva, mas pedimos um sinal (PIX) como garantia dos pratos que vamos preparar." },
+            { cat: "Reservas", q: "E se eu fizer o PIX e não puder ir?", a: "Em caso de imprevistos justificados, o valor do sinal fica como crédito para você consumir em outra data." },
+            { cat: "Reservas", q: "Com quanto tempo de antecedência devo reservar?", a: "Pedimos no mínimo 24h de antecedência. Não conseguimos garantir reservas em cima da hora nos finais de semana." },
+            { cat: "Reservas", q: "Quais dados preciso pra reservar?", a: "Data, horário de chegada, quantidade de adultos/crianças e os itens do cardápio que deseja garantir." },
+            
+            // OUTROS (IFOOD & POS-VENDA)
+            { cat: "Outros", q: "Fazem entrega em casa? Estão no iFood?", a: "Sim! Alguns dos nossos pratos a la carte estão disponíveis para pedido no iFood." },
+            { cat: "Outros", q: "Como o pesqueiro faz contato depois da visita?", a: "Nosso sistema envia uma mensagem de cortesia 24h depois, agradecendo a visita e pedindo uma avaliação no Google para ajudar a equipe." }
         ];
 
-        // --- RENDER FAQ ---
         function renderFAQ(data) {
             const container = document.getElementById('faq-container');
             container.innerHTML = '';
@@ -371,7 +384,8 @@
                 "Caranguejos": "bg-orange-100 text-orange-800",
                 "Lazer": "bg-purple-100 text-purple-800",
                 "Eventos": "bg-pink-100 text-pink-800",
-                "Reservas": "bg-indigo-100 text-indigo-800"
+                "Reservas": "bg-indigo-100 text-indigo-800",
+                "Outros": "bg-stone-200 text-stone-800"
             };
 
             data.forEach(item => {
@@ -387,7 +401,6 @@
             });
         }
 
-        // --- FILTER FAQ ---
         function filterFAQ() {
             const searchTerm = document.getElementById('faq-search').value.toLowerCase();
             const category = document.getElementById('faq-category').value;
@@ -401,9 +414,8 @@
             renderFAQ(filtered);
         }
 
-        // --- CHARTS CONFIG (Chart.js) ---
         Chart.defaults.font.family = "'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
-        Chart.defaults.color = '#57534e'; // stone-600
+        Chart.defaults.color = '#57534e';
 
         function initOverviewChart() {
             const ctx = document.getElementById('focusChart').getContext('2d');
@@ -413,7 +425,7 @@
                     labels: ['Triagem Automática Vipê (Dúvidas/Infos)', 'Intervenção Humana Ivelma (Fechamento/PIX)'],
                     datasets: [{
                         data: [85, 15],
-                        backgroundColor: ['#059669', '#d97706'], // Emerald, Amber
+                        backgroundColor: ['#059669', '#d97706'], 
                         borderWidth: 0,
                         hoverOffset: 4
                     }]
@@ -439,7 +451,7 @@
                     datasets: [{
                         label: 'Valor em R$',
                         data: [268, 169, 159, 104, 53],
-                        backgroundColor: '#d97706', // Amber
+                        backgroundColor: '#d97706',
                         borderRadius: 4
                     }]
                 },
@@ -449,7 +461,7 @@
                     scales: {
                         y: { 
                             beginAtZero: true,
-                            grid: { color: '#e7e5e4' } // stone-200
+                            grid: { color: '#e7e5e4' }
                         },
                         x: {
                             grid: { display: false }
@@ -470,12 +482,10 @@
             window.menuChartRendered = true;
         }
 
-        // --- INITIALIZE ---
         window.onload = () => {
             renderFAQ(faqData);
-            initOverviewChart(); // Render initial chart
+            initOverviewChart();
         };
-
     </script>
 </body>
 </html>
