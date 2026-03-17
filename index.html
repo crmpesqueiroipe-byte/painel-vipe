@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Trava de privacidade: Impede que o Google e buscadores encontrem o site. Apenas quem tem o link pode acessar. -->
+    <meta name="robots" content="noindex, nofollow">
+    <title>Manual Vipê - Pesqueiro Ipê</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Chosen Palette: Warm Neutrals (Stone) with Nature Accents (Emerald Green & Amber) for a rural, welcoming vibe. -->
+    <!-- Application Structure Plan: A Dashboard layout with a fixed sidebar (or bottom nav on mobile) to switch between 4 main views: "Visão Geral" (Overview & Pillars), "Fluxo CRM" (Automation rules), "Vendas & Retenção" (Reservation rules and post-sales), and "Base FAQ" (Interactive searchable knowledge base). This breaks down the dense manual into task-oriented sections for quick consultation by the staff. -->
+    <!-- Visualization & Content Choices: 
+         1. Goal: Compare Menu Prices -> Bar Chart (Chart.js) -> Shows ticket sizes for key items -> Justification: Helps staff visualize upselling opportunities.
+         2. Goal: Organize FAQ -> Interactive Filtered Grid (Vanilla JS) -> Allows staff to quickly find answers during live support -> Justification: Replaces a static list with a functional tool.
+         3. Goal: Show Automation Flow -> HTML/CSS Process Flow with Unicode arrows -> Justification: Clear visual representation of the Kommo CRM bot without using SVG.
+         CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+         
+    <style>
+        /* Embedded CSS for Chart Containers and Scrollbars */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        /* Custom Scrollbar for a cleaner look */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f5f5f4; }
+        ::-webkit-scrollbar-thumb { background: #d6d3d1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #a8a29e; }
+        
+        .nav-active {
+            background-color: #059669; /* Emerald 600 */
+            color: white;
+            font-weight: bold;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            light: '#ecfdf5', /* Emerald 50 */
+                            DEFAULT: '#059669', /* Emerald 600 */
+                            dark: '#064e3b', /* Emerald 900 */
+                            accent: '#d97706', /* Amber 600 */
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-stone-50 text-stone-800 font-sans antialiased flex flex-col md:flex-row min-h-screen">
+
+    <!-- Mobile Header -->
+    <div class="md:hidden bg-brand-dark text-white p-4 flex justify-between items-center shadow-md z-20">
+        <div class="text-xl font-bold flex items-center gap-2">
+            <span>🐟</span> Vipê Admin
+        </div>
+        <button id="mobile-menu-btn" class="text-2xl focus:outline-none">☰</button>
+    </div>
+
+    <!-- Sidebar Navigation -->
+    <nav id="sidebar" class="hidden md:flex flex-col w-full md:w-64 bg-stone-100 border-r border-stone-200 shadow-sm transition-transform duration-300 z-10">
+        <div class="p-6 hidden md:block">
+            <h1 class="text-2xl font-bold text-brand-dark flex items-center gap-2">
+                <span>🌿</span> Manual Vipê
+            </h1>
+            <p class="text-xs text-stone-500 mt-1">Pesqueiro Ipê 2026</p>
+        </div>
+        <ul class="flex-1 mt-4 md:mt-0 px-4 space-y-2">
+            <li><button onclick="navigate('overview')" id="nav-overview" class="w-full text-left px-4 py-3 rounded-lg nav-active transition-colors flex items-center gap-3"><span>📊</span> Visão Geral</button></li>
+            <li><button onclick="navigate('crm')" id="nav-crm" class="w-full text-left px-4 py-3 rounded-lg hover:bg-stone-200 transition-colors text-stone-700 flex items-center gap-3"><span>🤖</span> Automação CRM</button></li>
+            <li><button onclick="navigate('sales')" id="nav-sales" class="w-full text-left px-4 py-3 rounded-lg hover:bg-stone-200 transition-colors text-stone-700 flex items-center gap-3"><span>📈</span> Vendas & Funil</button></li>
+            <li><button onclick="navigate('faq')" id="nav-faq" class="w-full text-left px-4 py-3 rounded-lg hover:bg-stone-200 transition-colors text-stone-700 flex items-center gap-3"><span>📚</span> Base FAQ (IA)</button></li>
+        </ul>
+        <div class="p-4 border-t border-stone-200 text-sm text-stone-500">
+            <p><strong>Gestão:</strong> Ivelma</p>
+            <p><strong>Admin:</strong> Alexandre</p>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 p-6 lg:p-10 overflow-y-auto h-screen">
+        
+        <!-- VIEW: Visão Geral -->
+        <section id="view-overview" class="block animate-fade-in">
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold text-stone-800">Apresentação & Objetivos</h2>
+                <p class="text-stone-600 mt-2">Este painel centraliza as diretrizes de atendimento da Vipê, nossa assistente virtual desenvolvida para WhatsApp, Instagram e iFood.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-100 flex flex-col items-center text-center">
+                    <span class="text-4xl mb-3">⏱️</span>
+                    <h3 class="font-bold text-lg">Atendimento Imediato</h3>
+                    <p class="text-sm text-stone-500 mt-2">Resposta 24/7 para dúvidas repetitivas em segundos.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-100 flex flex-col items-center text-center border-t-4 border-t-brand">
+                    <span class="text-4xl mb-3">🤠</span>
+                    <h3 class="font-bold text-lg">Tom de Voz Caipira</h3>
+                    <p class="text-sm text-stone-500 mt-2">Simpática, rural, acolhedora, mas altamente profissional.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-100 flex flex-col items-center text-center">
+                    <span class="text-4xl mb-3">🎯</span>
+                    <h3 class="font-bold text-lg">Conversão & Filtro</h3>
+                    <p class="text-sm text-stone-500 mt-2">Direciona humanos apenas para vendas complexas.</p>
+                </div>
+            </div>
+
+            <div class="bg-brand-light border border-emerald-200 rounded-xl p-6 mb-8">
+                <h3 class="text-xl font-bold text-brand-dark mb-4">O Ciclo de Trabalho (Vipê + Ivelma)</h3>
+                <div class="flex flex-col md:flex-row gap-4 items-center justify-between">
+                    <div class="flex-1 bg-white p-4 rounded-lg shadow-sm text-center">
+                        <div class="font-bold text-brand">1. Atendimento Automático</div>
+                        <p class="text-xs mt-1 text-stone-600">Vipê responde 100% das dúvidas básicas (Menu de 1 a 5).</p>
+                    </div>
+                    <span class="text-2xl text-stone-400">➡️</span>
+                    <div class="flex-1 bg-white p-4 rounded-lg shadow-sm text-center">
+                        <div class="font-bold text-brand-accent">2. Filtro de Qualificação</div>
+                        <p class="text-xs mt-1 text-stone-600">Cliente escolhe a opção 6 (Reserva/Humano).</p>
+                    </div>
+                    <span class="text-2xl text-stone-400">➡️</span>
+                    <div class="flex-1 bg-white p-4 rounded-lg shadow-sm text-center">
+                        <div class="font-bold text-stone-800">3. Atendimento Humano</div>
+                        <p class="text-xs mt-1 text-stone-600">Ivelma assume o chat para receber PIX e fechar venda.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-100">
+                <h3 class="text-lg font-bold mb-4">Distribuição do Foco de Atendimento (Estimativa)</h3>
+                <div class="chart-container">
+                    <canvas id="focusChart"></canvas>
+                </div>
+                <p class="text-center text-xs text-stone-500 mt-2">Proporção ideal de esforço entre a Inteligência Artificial e o Atendimento Humano.</p>
+            </div>
+        </section>
+
+        <!-- VIEW: Automação CRM -->
+        <section id="view-crm" class="hidden animate-fade-in">
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold text-stone-800">Engenharia de Automação no Kommo</h2>
+                <p class="text-stone-600 mt-2">A Vipê atua como um "Salesbot". Veja a estrutura da árvore de decisão.</p>
+            </div>
+
+            <div class="bg-stone-800 text-stone-100 p-6 rounded-xl mb-8 font-mono text-sm md:text-base">
+                <div class="text-stone-400 mb-2">// Gatilho de Saudação (Menu Principal)</div>
+                <p>"Ôpa, bão demais da conta? 🤠 Sou a Vipê, assistente virtual do <strong class="text-white">Pesqueiro Ipê</strong>! 🌿🐟</p>
+                <p class="mt-2">Pra gente agilizar, <strong class="text-amber-400">DIGITE APENAS O NÚMERO</strong> da sua dúvida:</p>
+                <ul class="mt-4 space-y-1">
+                    <li>1️⃣ Como Chegar e Horários 📍</li>
+                    <li>2️⃣ Cardápio 2026 e Especialidades de Caranguejo 🦀</li>
+                    <li>3️⃣ Valores da Pescaria e Serviços 🎣</li>
+                    <li>4️⃣ Lazer, Piscina e Recreação Infantil 🛝</li>
+                    <li>5️⃣ Regras da Casa (Entrada, Cooler, Pets) ⚠️</li>
+                    <li class="text-amber-400">6️⃣ Fazer uma Reserva / Falar com Atendimento Humano 👤</li>
+                </ul>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="bg-white p-6 rounded-xl border-l-4 border-l-brand shadow-sm">
+                    <h3 class="font-bold text-lg mb-3">Ação: Opções 1 a 5</h3>
+                    <p class="text-sm text-stone-600">A Vipê responde sozinha com base na Mega Base de FAQ. Ela envia os textos pré-configurados, links do Google Maps, PDFs de cardápio ou vídeos do Instagram.</p>
+                    <div class="mt-4 p-3 bg-stone-100 rounded text-center text-sm font-bold text-stone-500">
+                        NENHUMA INTERVENÇÃO HUMANA
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl border-l-4 border-l-brand-accent shadow-sm">
+                    <h3 class="font-bold text-lg mb-3">O Comando de Transição: Opção 6</h3>
+                    <p class="text-sm text-stone-600">Se o cliente digitar <strong>6</strong>, o sistema Kommo executa o comando:</p>
+                    <div class="mt-3 font-mono text-xs bg-stone-800 text-stone-200 p-2 rounded">
+                        > Execute: [Pausar Bot]<br>
+                        > Execute: [Notificar Ivelma/Alexandre]<br>
+                        > Move Lead: [Aguardando Atendimento]
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW: Vendas & Funil -->
+        <section id="view-sales" class="hidden animate-fade-in">
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold text-stone-800">Funil de Reservas & Pós-Venda</h2>
+                <p class="text-stone-600 mt-2">A reserva não é obrigatória, mas é nossa maior ferramenta de rentabilidade e previsibilidade.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                <!-- Regras de Reserva -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-200">
+                    <h3 class="text-xl font-bold text-brand-dark mb-4 flex items-center gap-2"><span>🛖</span> Regras da Reserva</h3>
+                    <ul class="space-y-3 text-sm text-stone-600">
+                        <li class="flex gap-2"><span>✔️</span> <strong>Antecedência:</strong> Mínimo de 24 horas. Não se garantem reservas de última hora no fim de semana.</li>
+                        <li class="flex gap-2"><span>✔️</span> <strong>Vantagens:</strong> Garante mesa, disponibilidade do prato (ex: Galinha Caipira), horário exato e preços especiais.</li>
+                        <li class="flex gap-2"><span>✔️</span> <strong>Garantia:</strong> Sinal de pagamento via PIX. Em caso de imprevisto, o valor fica como crédito.</li>
+                    </ul>
+                </div>
+
+                <!-- Formulário -->
+                <div class="bg-brand-light p-6 rounded-xl shadow-sm border border-brand/20">
+                    <h3 class="text-xl font-bold text-brand-dark mb-4 flex items-center gap-2"><span>📋</span> Formulário Vipê</h3>
+                    <p class="text-xs text-stone-500 mb-3">Dados recolhidos automaticamente para prever consumo:</p>
+                    <ol class="list-decimal pl-5 text-sm text-stone-700 space-y-1">
+                        <li>Nome e WhatsApp.</li>
+                        <li>Data da visita e Horário de chegada.</li>
+                        <li>Qtd. de Adultos e Crianças.</li>
+                        <li>Uso do Passaporte Infantil? (Prever staff).</li>
+                        <li>Interesse em Pescar?</li>
+                        <li>Garantir prato do Chef Vinicius?</li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- iFood & Retenção -->
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-200 mb-8">
+                <h3 class="text-xl font-bold mb-4 flex items-center gap-2"><span>📱</span> Integração iFood e Pós-Venda</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="font-bold text-brand-accent text-sm">Delivery (iFood)</h4>
+                        <p class="text-sm text-stone-600 mt-1">Se o cliente não puder ir ao pesqueiro, a Vipê dispara o link do iFood para garantir a venda de pratos e caranguejos ao domicílio.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-brand text-sm">Retenção (24h depois)</h4>
+                        <p class="text-sm text-stone-600 mt-1 italic bg-stone-50 p-3 rounded border border-stone-100">"Olá! Aqui é a Vipê 🌿🎣 Passando para agradecer a sua visita ao Pesqueiro Ipê! Se puder, avalie-nos no Google, ajuda demais! [Link]"</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chart -->
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-200">
+                <h3 class="text-lg font-bold mb-4">Análise de Tickets Médios do Cardápio (Chef Vinicius)</h3>
+                <p class="text-sm text-stone-500 mb-4">Visão comparativa de preços dos pratos principais para auxiliar no Up-sell durante a reserva.</p>
+                <div class="chart-container">
+                    <canvas id="menuChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW: Base FAQ -->
+        <section id="view-faq" class="hidden animate-fade-in h-full flex flex-col">
+            <div class="mb-6">
+                <h2 class="text-3xl font-bold text-stone-800">Base de Dados IA (Mega FAQ)</h2>
+                <p class="text-stone-600 mt-2 text-sm">Mais de 50 categorias de respostas base para treinar a Vipê. Pesquise abaixo ou filtre por categoria.</p>
+            </div>
+
+            <!-- Controls -->
+            <div class="flex flex-col md:flex-row gap-4 mb-6">
+                <input type="text" id="faq-search" placeholder="🔍 Buscar pergunta ou termo..." class="flex-1 p-3 rounded-lg border border-stone-300 focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand" onkeyup="filterFAQ()">
+                <select id="faq-category" class="p-3 rounded-lg border border-stone-300 focus:outline-none focus:border-brand" onchange="filterFAQ()">
+                    <option value="all">Todas as Categorias</option>
+                    <option value="Localização">Localização & Horários</option>
+                    <option value="Regras">Regras & Entrada</option>
+                    <option value="Pesca">Pescaria</option>
+                    <option value="Restaurante">Restaurante & Bebidas</option>
+                    <option value="Caranguejos">Especialidade: Caranguejos</option>
+                    <option value="Lazer">Lazer Infantil & Piscina</option>
+                    <option value="Eventos">Eventos & Música</option>
+                    <option value="Reservas">Reservas & Negociações</option>
+                </select>
+            </div>
+
+            <!-- FAQ Grid -->
+            <div id="faq-container" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 pb-10">
+                <!-- Injected via JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // --- NAVIGATION LOGIC ---
+        const views = ['overview', 'crm', 'sales', 'faq'];
+        
+        function navigate(targetView) {
+            // Update views
+            views.forEach(view => {
+                document.getElementById(`view-${view}`).classList.add('hidden');
+                document.getElementById(`view-${view}`).classList.remove('block');
+                
+                // Update nav buttons
+                const btn = document.getElementById(`nav-${view}`);
+                if(btn) {
+                    btn.classList.remove('nav-active', 'bg-brand', 'text-white');
+                    btn.classList.add('hover:bg-stone-200', 'text-stone-700');
+                }
+            });
+            
+            document.getElementById(`view-${targetView}`).classList.remove('hidden');
+            document.getElementById(`view-${targetView}`).classList.add('block');
+            
+            const activeBtn = document.getElementById(`nav-${targetView}`);
+            if(activeBtn) {
+                activeBtn.classList.remove('hover:bg-stone-200', 'text-stone-700');
+                activeBtn.classList.add('nav-active');
+            }
+
+            // Close mobile menu if open
+            const sidebar = document.getElementById('sidebar');
+            if(!sidebar.classList.contains('hidden') && window.innerWidth < 768) {
+                sidebar.classList.add('hidden');
+            }
+
+            // Render charts if needed (prevent double rendering issues)
+            if(targetView === 'overview' && !window.focusChartRendered) initOverviewChart();
+            if(targetView === 'sales' && !window.menuChartRendered) initSalesChart();
+        }
+
+        // Mobile Menu Toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('hidden');
+            sidebar.classList.toggle('absolute');
+            sidebar.classList.toggle('h-screen');
+            sidebar.classList.toggle('z-50');
+        });
+
+        // --- DATA STORAGE (FAQ) ---
+        const faqData = [
+            { cat: "Localização", q: "Onde fica o pesqueiro?", a: "Ponte Alta Sul do Gama, DF-290. Próximo ao posto JB e Bar do Adão." },
+            { cat: "Localização", q: "A estrada é asfaltada?", a: "Sim, até ao Serra Dourada. São apenas 200m de estrada de terra tranquila. Uber chega." },
+            { cat: "Localização", q: "Horário de funcionamento?", a: "Todos os dias da semana. 10:00 às 18:00 (Domingo até 19:00)." },
+            { cat: "Regras", q: "Quanto custa a entrada?", a: "Totalmente gratuita (Free). Só paga o que consumir ou utilizar." },
+            { cat: "Regras", q: "Posso levar comida ou bebida?", a: "Não. É expressamente proibida a entrada de alimentos/bebidas trazidos de fora." },
+            { cat: "Regras", q: "Para que serve o cooler?", a: "Apenas para armazenar e transportar os peixes pescados para casa." },
+            { cat: "Regras", q: "Pode levar Pet?", a: "Sim, somos Pet Friendly (médio porte, na coleira)." },
+            { cat: "Pesca", q: "Qual o valor do peixe?", a: "Pescado a R$ 32,00 o kg. Limpeza: R$ 10,00. Fritura: R$ 21,00 a unidade." },
+            { cat: "Pesca", q: "Tem pesca esportiva?", a: "Sim, sob nova administração temos lagos dedicados à Pesca Esportiva." },
+            { cat: "Pesca", q: "Posso devolver o peixe?", a: "No pesque-pague, não. É proibido devolver após capturado." },
+            { cat: "Pesca", q: "Alugam vara e vendem isca?", a: "Aluguel de vara R$ 8,00. Isca comum R$ 7,00, Premium R$ 10,00." },
+            { cat: "Restaurante", q: "Têm pratos familiares?", a: "Sim. Galinha/Pato Caipira: Meia R$ 169 (4-6 pessoas), Inteira R$ 268 (5-8 pessoas)." },
+            { cat: "Restaurante", q: "Têm pratos individuais?", a: "Executivo R$ 43,00 e Prato Feito R$ 27,00." },
+            { cat: "Restaurante", q: "Qual o valor da cerveja?", a: "Cerveja do Dia por R$ 10,00. Original R$ 16,00. Heineken R$ 19,00." },
+            { cat: "Caranguejos", q: "Vendem caranguejo vivo?", a: "Sim, vivo por R$ 20,00/unid (apenas retirada, sem delivery)." },
+            { cat: "Caranguejos", q: "O que é o Caranguejo Toc Toc?", a: "Inteiro para partir no martelinho. R$ 29 (1 unid) ou R$ 104 (4 unid)." },
+            { cat: "Caranguejos", q: "O que é o Maré Alta?", a: "900g de patas, camarões empanados e peixe por R$ 159,00." },
+            { cat: "Lazer", q: "Tem piscina e espaço kids?", a: "Sim. Recreação pesada: cama elástica, pintura, fazendinha e brincadeiras." },
+            { cat: "Lazer", q: "Passaporte Infantil?", a: "Direito a todas as atividades: 1 cri. R$ 30 | 2 cri. R$ 50 | 3 cri. R$ 60." },
+            { cat: "Eventos", q: "Tem música e couvert?", a: "Sim, fds e feriados. Couvert artístico de R$ 12,00 por adulto." },
+            { cat: "Eventos", q: "Fazem eventos/aniversários?", a: "Sim, pacotes e confraternizações sob medida, e eventos sazonais." },
+            { cat: "Reservas", q: "É obrigatório reservar?", a: "Não, mas garante mesa, prato, horário exato e descontos." },
+            { cat: "Reservas", q: "Precisa pagar algo na reserva?", a: "A reserva é grátis, mas pedimos sinal de garantia via PIX. Em caso de imprevisto, fica como crédito." }
+        ];
+
+        // --- RENDER FAQ ---
+        function renderFAQ(data) {
+            const container = document.getElementById('faq-container');
+            container.innerHTML = '';
+            
+            if(data.length === 0) {
+                container.innerHTML = `<div class="col-span-full text-center p-8 text-stone-500">Nenhuma pergunta encontrada.</div>`;
+                return;
+            }
+
+            const catColors = {
+                "Localização": "bg-blue-100 text-blue-800",
+                "Regras": "bg-red-100 text-red-800",
+                "Pesca": "bg-emerald-100 text-emerald-800",
+                "Restaurante": "bg-amber-100 text-amber-800",
+                "Caranguejos": "bg-orange-100 text-orange-800",
+                "Lazer": "bg-purple-100 text-purple-800",
+                "Eventos": "bg-pink-100 text-pink-800",
+                "Reservas": "bg-indigo-100 text-indigo-800"
+            };
+
+            data.forEach(item => {
+                const badgeClass = catColors[item.cat] || "bg-stone-200 text-stone-800";
+                const card = document.createElement('div');
+                card.className = "bg-white p-5 rounded-xl border border-stone-200 shadow-sm hover:shadow-md transition-shadow flex flex-col";
+                card.innerHTML = `
+                    <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-full w-max mb-3 ${badgeClass}">${item.cat}</span>
+                    <h4 class="font-bold text-stone-800 mb-2 leading-tight">${item.q}</h4>
+                    <p class="text-sm text-stone-600 mt-auto pt-2 border-t border-stone-50">${item.a}</p>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // --- FILTER FAQ ---
+        function filterFAQ() {
+            const searchTerm = document.getElementById('faq-search').value.toLowerCase();
+            const category = document.getElementById('faq-category').value;
+
+            const filtered = faqData.filter(item => {
+                const matchSearch = item.q.toLowerCase().includes(searchTerm) || item.a.toLowerCase().includes(searchTerm);
+                const matchCat = category === 'all' || item.cat === category;
+                return matchSearch && matchCat;
+            });
+
+            renderFAQ(filtered);
+        }
+
+        // --- CHARTS CONFIG (Chart.js) ---
+        Chart.defaults.font.family = "'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
+        Chart.defaults.color = '#57534e'; // stone-600
+
+        function initOverviewChart() {
+            const ctx = document.getElementById('focusChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Triagem Automática Vipê (Dúvidas/Infos)', 'Intervenção Humana Ivelma (Fechamento/PIX)'],
+                    datasets: [{
+                        data: [85, 15],
+                        backgroundColor: ['#059669', '#d97706'], // Emerald, Amber
+                        borderWidth: 0,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '70%',
+                    plugins: {
+                        legend: { position: 'bottom' }
+                    }
+                }
+            });
+            window.focusChartRendered = true;
+        }
+
+        function initSalesChart() {
+            const ctx = document.getElementById('menuChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Galinha Inteira (5-8p)', 'Galinha Meia (4-6p)', 'Maré Alta (Crustáceos)', 'Toc Toc (4 Unid)', 'Peixe (Kg) + Fritura'],
+                    datasets: [{
+                        label: 'Valor em R$',
+                        data: [268, 169, 159, 104, 53],
+                        backgroundColor: '#d97706', // Amber
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: { 
+                            beginAtZero: true,
+                            grid: { color: '#e7e5e4' } // stone-200
+                        },
+                        x: {
+                            grid: { display: false }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return 'R$ ' + context.parsed.y + ',00';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+            window.menuChartRendered = true;
+        }
+
+        // --- INITIALIZE ---
+        window.onload = () => {
+            renderFAQ(faqData);
+            initOverviewChart(); // Render initial chart
+        };
+
+    </script>
+</body>
+</html>
